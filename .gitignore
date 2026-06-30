@@ -1,0 +1,26 @@
+# Environment variables — contains API keys, never commit
+.env
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Chroma vector database — large binary, regenerate with create_embeddings.py
+chroma_db/
+
+# PDF documents — potentially sensitive or large
+*.pdf
+
+# HuggingFace model cache (if downloaded locally)
+.cache/
+
+# OS files
+.DS_Store
+Thumbs.db
