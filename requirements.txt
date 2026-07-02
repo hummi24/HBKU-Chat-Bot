@@ -14,6 +14,12 @@ sentence-transformers>=3.0.0
 # Claude LLM via Anthropic
 langchain-anthropic>=0.3.0
 
+# LangGraph workflow layer (state, nodes, conditional routing, checkpointing)
+langgraph>=0.2.0
+
+# Streamlit UI
+streamlit>=1.35.0
+
 # PDF loading
 pypdf>=4.0.0
 

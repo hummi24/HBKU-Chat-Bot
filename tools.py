@@ -43,6 +43,16 @@ def _get_vector_store():
     return _vector_store
 
 
+def get_retriever(k: int = TOP_K):
+    """Expose the existing Chroma store as a retriever, for use outside the @tool wrapper."""
+    if not os.path.exists(CHROMA_DB_DIR):
+        raise FileNotFoundError(
+            f"ChromaDB not found at '{CHROMA_DB_DIR}/'. Run create_embeddings.py first."
+        )
+    store = _get_vector_store()
+    return store.as_retriever(search_kwargs={"k": k})
+
+
 @tool
 def search_hbku_policy(query: str) -> str:
     """Search the HBKU policy document for information relevant to the query.
